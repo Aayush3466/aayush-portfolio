@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f1e8d7;
+  --paper-deep: #e7dcc6;
+  --ink: #2a1a12;
+  --ink-soft: #4a3226;
+  --rust: #b95a34;
+  --rust-deep: #8a3f22;
+  --clay: #c98a5f;
+  --moss: #5a6d3f;
+  --night: #1a120c;
+  --cream: #faf3e5;
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Faint paper grain layered over the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.10  0 0 0 0 0.07  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+
+/* Warm vignette so edges look aged */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(90, 55, 30, 0.14) 100%
+  );
+}
+
+main,
+header,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Dotted leader used in menu-style listings */
+.leader {
+  flex: 1;
+  border-bottom: 1.5px dotted rgba(42, 26, 18, 0.35);
+  margin: 0 0.75rem 0.35rem;
+  min-width: 1.5rem;
+}
+
+/* Hand-drawn wavy underline that follows text */
+.wavy-underline {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6'><path d='M0 3 Q 7.5 -1 15 3 T 30 3 T 45 3 T 60 3' fill='none' stroke='%23b95a34' stroke-width='1.8' stroke-linecap='round'/></svg>");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 60px 6px;
+  padding-bottom: 6px;
+}
+
+/* Slight rotation utility */
+.tilt-l {
+  transform: rotate(-1.2deg);
+}
+.tilt-r {
+  transform: rotate(1.4deg);
+}
+
+/* Marquee for the top ticker strip */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 55s linear infinite;
+  will-change: transform;
+}
+
+/* Selection */
+::selection {
+  background: var(--rust);
+  color: var(--cream);
+}
+
+/* Small utility: dashed frame */
+.dashed-frame {
+  background-image: repeating-linear-gradient(
+    -35deg,
+    transparent 0 8px,
+    rgba(42, 26, 18, 0.18) 8px 10px
+  );
+}
+
+/* Torn edge — used on dark bands */
+.torn-top {
+  clip-path: polygon(
+    0 8px, 3% 0, 8% 6px, 14% 2px, 21% 8px, 28% 0, 35% 5px,
+    43% 1px, 51% 7px, 59% 2px, 66% 6px, 73% 0, 80% 5px,
+    87% 2px, 93% 6px, 100% 0, 100% 100%, 0 100%
+  );
+}
+.torn-bottom {
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 6px), 93% 100%, 87% calc(100% - 4px),
+    80% 100%, 73% calc(100% - 6px), 66% 100%, 59% calc(100% - 3px),
+    51% 100%, 43% calc(100% - 5px), 35% 100%, 28% calc(100% - 6px),
+    21% 100%, 14% calc(100% - 4px), 8% 100%, 3% calc(100% - 3px), 0 100%
+  );
+}
+
+/* Soft focus ring for links */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px dashed var(--rust);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Anchor scroll offset for the sticky nav */
+section[id] {
+  scroll-margin-top: 88px;
+}
